@@ -40,7 +40,7 @@ export function IncomeForm({
 
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1 text-sm">収入の種類</legend>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-3 gap-2">
           {INCOME_KINDS.map((kind) => (
             <label
               key={kind}

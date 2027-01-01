@@ -144,14 +144,21 @@ describe("月次レポートの収入", () => {
   it("収入は種類ごとに実績と予定額が並ぶ", () => {
     const report = monthlyReport(
       input({
-        incomes: [income("salary", 150000), income("salary", 50000), income("from_wife", 30000)],
+        incomes: [
+          income("salary", 150000),
+          income("salary", 50000),
+          income("from_wife", 30000),
+          income("other", 5000),
+        ],
         incomePlanHistory: [{ key: "salary", startMonth: "2026-11", amount: 200000 }],
       }),
     );
     expect(report.incomes).toEqual([
       { kind: "salary", actual: 200000, planned: 200000 },
       { kind: "from_wife", actual: 30000, planned: 0 },
+      { kind: "other", actual: 5000, planned: 0 },
     ]);
+    expect(report.summary.incomeTotal).toBe(235000);
   });
 
   it("収入の記録がない月は、収入の実績が0円", () => {
@@ -161,6 +168,7 @@ describe("月次レポートの収入", () => {
     expect(report.incomes).toEqual([
       { kind: "salary", actual: 0, planned: 200000 },
       { kind: "from_wife", actual: 0, planned: 0 },
+      { kind: "other", actual: 0, planned: 0 },
     ]);
   });
 });
