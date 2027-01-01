@@ -193,6 +193,13 @@ describe("収入の記録の検証", () => {
     });
   });
 
+  it("その他の収入として記録でき、何の収入かをメモに残せる", () => {
+    expect(validateIncome(incomeInput({ kind: "other", memo: "フリマの売上" }))).toMatchObject({
+      ok: true,
+      value: { kind: "other", memo: "フリマの売上" },
+    });
+  });
+
   it("日付・収入の種類・金額がないと記録できず、どれが足りないかを返す", () => {
     expect(validateIncome(incomeInput({ date: "", kind: "", amount: "" }))).toEqual({
       ok: false,

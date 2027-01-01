@@ -107,12 +107,13 @@ export function expenseKind(
 }
 
 /** 収入の種類。 */
-export const INCOME_KINDS = ["salary", "from_wife"] as const;
+export const INCOME_KINDS = ["salary", "from_wife", "other"] as const;
 export type IncomeKind = (typeof INCOME_KINDS)[number];
 
 export const INCOME_KIND_LABELS: Record<IncomeKind, string> = {
   salary: "給与",
   from_wife: "妻からの入金",
+  other: "その他の収入",
 };
 
 /** 画面から受け取る、収入の入力。 */

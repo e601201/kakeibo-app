@@ -21,7 +21,7 @@ curl -s "$KAKEIBO_URL/api/options" -H "Authorization: Bearer $KAKEIBO_API_TOKEN"
 {
   "categories": [{ "name": "外食", "kind": "支出" }, { "name": "貯蓄・投資", "kind": "振替" }],
   "paymentMethods": ["現金", "クレジットカード（三井住友カード）"],
-  "incomeKinds": ["給与", "妻からの入金"]
+  "incomeKinds": ["給与", "妻からの入金", "その他の収入"]
 }
 ```
 
@@ -54,7 +54,7 @@ curl -s -X POST "$KAKEIBO_URL/api/incomes" \
 
 | 欄 | 必須 | 中身 |
 | --- | --- | --- |
-| `kind` | ○ | 収入の種類の名前（給与・妻からの入金） |
+| `kind` | ○ | 収入の種類の名前（給与・妻からの入金・その他の収入） |
 | `amount` | ○ | 1円以上の円の整数 |
 | `date` | | `YYYY-MM-DD`。省くと日本時間の今日 |
 | `memo` | | メモ |
